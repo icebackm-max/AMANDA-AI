@@ -1,0 +1,169 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1d">
+  <meta name="description" content="AMANDA AI — your multilingual personal assistant.">
+  <title>AMANDA AI</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="AMANDA home">
+        <span class="brand-mark">A</span>
+        <span>AMANDA<span class="brand-ai"> AI</span></span>
+      </a>
+
+      <button class="new-chat" id="newChat">＋ <span>New conversation</span></button>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-item active" data-mode="assistant"><span>✧</span> Assistant</button>
+        <button class="nav-item" data-mode="business"><span>▤</span> Business</button>
+        <button class="nav-item" data-mode="learning"><span>⌘</span> Learn & English</button>
+        <button class="nav-item" data-mode="prayer"><span>♡</span> Prayer room</button>
+        <button class="nav-item" data-mode="creative"><span>✎</span> Creative studio</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar-small">A</div>
+          <div><strong>AMANDA</strong><small>Your AI companion</small></div>
+          <span class="online-dot"></span>
+        </div>
+        <p class="tiny-note">AI can make mistakes. Check important information.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+
+        <div class="mode-title">
+          <span class="status-dot"></span>
+          <span id="modeTitle">AMANDA Assistant</span>
+        </div>
+
+        <div class="top-actions">
+          <select id="language" aria-label="Response language">
+            <option value="auto">Auto language</option>
+            <option>English</option>
+            <option>Shona</option>
+            <option>Ndebele</option>
+            <option>French</option>
+            <option>Spanish</option>
+            <option>Portuguese</option>
+            <option>Swahili</option>
+            <option>Arabic</option>
+            <option>Chinese</option>
+            <option>Japanese</option>
+            <option>Hindi</option>
+          </select>
+          <button class="icon-button" id="settingsToggle" aria-label="Settings">⚙</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome" id="welcome">
+          <div class="hero-orb">
+            <div class="orb-core">A</div>
+            <span class="orb-spark spark-one">✦</span>
+            <span class="orb-spark spark-two">✧</span>
+          </div>
+
+          <p class="eyebrow">YOUR WORLD. YOUR ASSISTANT. YOUR AI.</p>
+          <h1>Hello, I'm <span>AMANDA.</span></h1>
+          <p class="welcome-copy">
+            Your warm, curious and capable AI companion.<br>
+            What shall we make happen today?
+          </p>
+
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Help me create a business plan for a business in Zimbabwe.">
+              ▤ <span><b>Build a business</b><small>Plan an idea from zero</small></span>
+            </button>
+            <button class="suggestion" data-prompt="Teach me English with a short lesson and practice questions.">
+              ✧ <span><b>Improve my English</b><small>Learn step by step</small></span>
+            </button>
+            <button class="suggestion" data-prompt="Write a heartfelt morning prayer in Shona and English.">
+              ♡ <span><b>Pray together</b><small>Reflect and find hope</small></span>
+            </button>
+            <button class="suggestion" data-prompt="Give me a creative idea for a useful mobile app and explain how to build it.">
+              ⌘ <span><b>Create something</b><small>Turn an idea into a project</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chat-list" id="chatList" aria-live="polite"></div>
+
+        <div class="composer-wrap">
+          <div class="composer" id="composer">
+            <textarea id="messageInput" rows="1" placeholder="Message AMANDA..." aria-label="Message AMANDA"></textarea>
+
+            <div class="composer-tools">
+              <div class="tool-left">
+                <button class="tool-button" id="voiceButton" title="Speak to AMANDA">🎙 <span>Voice</span></button>
+                <span class="privacy-label">Your conversation stays in this session</span>
+              </div>
+              <button class="send-button" id="sendButton" aria-label="Send message">↑</button>
+            </div>
+          </div>
+
+          <p class="disclaimer">AMANDA is an AI assistant, not a human. Verify important advice.</p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="settings-panel" id="settingsPanel" aria-label="AMANDA settings">
+      <div class="panel-head">
+        <h2>Personalise AMANDA</h2>
+        <button class="icon-button" id="closeSettings">×</button>
+      </div>
+
+      <label>
+        Personality style
+        <select id="personality">
+          <option>Balanced — warm and capable</option>
+          <option>Funny and playful</option>
+          <option>Intelligent and professional</option>
+          <option>Friendly and caring</option>
+          <option>Confident and bold</option>
+          <option>Calm and wise</option>
+        </select>
+      </label>
+
+      <label>
+        Voice
+        <select id="voiceSelect">
+          <option value="default">Device's default voice</option>
+        </select>
+      </label>
+
+      <label class="toggle-row">
+        <span>
+          <b>Speak replies aloud</b>
+          <small>Uses voices available on this device</small>
+        </span>
+        <input type="checkbox" id="speakReplies">
+      </label>
+
+      <div class="settings-info">
+        <b>Privacy note</b>
+        <p>Do not enter passwords, payment details or sensitive personal information. This starter does not yet have user accounts or persistent chat history.</p>
+      </div>
+
+      <p class="tiny-note">Realistic animated avatar, live video calls, cloud memory and connected search are planned integrations, not active in this starter.</p>
+    </aside>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
